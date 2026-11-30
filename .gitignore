@@ -1,0 +1,29 @@
+# Angular / Node
+node_modules/
+dist/
+.angular/
+coverage/
+
+# Java / Maven
+target/
+*.class
+
+# IntelliJ / VS Code
+.idea/
+*.iml
+.vscode/
+
+# Variables de entorno
+.env
+.env.*
+
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini

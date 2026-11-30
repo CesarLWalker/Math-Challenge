@@ -1,0 +1,119 @@
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Math Challenge</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="contenedor">
+
+    <h2>Entrenamiento mental</h2>
+
+    <!-- INICIO DEL JUEGO -->
+
+    @if (!juegoIniciado) {
+
+      <p class="subtitulo">Preparáte para el desafío</p>
+
+      <ion-button
+        expand="block"
+        color="success"
+        (click)="iniciarJuego()">
+        <ion-icon name="play" slot="start"></ion-icon>
+        Iniciar juego
+      </ion-button>
+
+    }
+
+    <!-- RESOLVER OPERACIÓN -->
+
+    @if (juegoIniciado && !mostrarRespuesta) {
+
+      <p class="subtitulo">
+        Resolvé la siguiente operación
+      </p>
+
+      <div class="operacion">
+        {{ operacion?.expresion }}
+      </div>
+
+      @if (!juegoPausado) {
+        <div
+          class="temporizador"
+          [class.tiempo-final]="tiempoRestante <= 5">
+          {{ tiempoFormateado }}
+        </div>
+      } @if (juegoPausado) {
+        <p class="juego-pausado">⏸ Juego pausado</p>
+      }
+
+      @if (!juegoPausado) {
+        <ion-button
+          expand="block"
+          color="warning"
+          (click)="pausarJuego()">
+          <ion-icon name="pause" slot="start"></ion-icon>
+          Pausar
+        </ion-button>
+      } @else {
+        <ion-button
+          expand="block"
+          color="success"
+          (click)="iniciarJuego()">
+          <ion-icon name="play" slot="start"></ion-icon>
+          Continuar
+        </ion-button>
+      }
+
+    }
+
+    <!-- MOSTRAR RESULTADO -->
+
+    @if (juegoIniciado && mostrarRespuesta) {
+
+      <div class="respuesta">
+        <p>La respuesta es:</p>
+
+        <h1>{{ operacion.resultado }}</h1>
+
+        <p class="operacion-resuelta">
+          {{ operacion.expresion }} = {{ operacion.resultado }}
+        </p>
+      </div>
+
+      @if (!juegoPausado) {
+        <div class="temporizador temporizador-final">
+          {{ tiempoRespuestaFormateado }}
+        </div>
+      }
+      @if (juegoPausado) {
+        <p class="juego-pausado">Juego pausado</p>
+      }
+
+      @if (!juegoPausado) {
+        <ion-button
+          expand="block"
+          color="warning"
+          (click)="pausarJuego()">
+          <ion-icon name="pause" slot="start"></ion-icon>
+          Pausar
+        </ion-button>
+      } @else {
+        <ion-button
+          expand="block"
+          color="success"
+          (click)="iniciarJuego()">
+          <ion-icon name="play" slot="start"></ion-icon>
+          Continuar
+        </ion-button>
+      }
+
+      <p class="estado">
+        Preparando siguiente operación...
+      </p>
+
+    }
+
+  </div>
+</ion-content>
